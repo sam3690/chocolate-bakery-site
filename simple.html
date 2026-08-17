@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch — brownies and cakes, baked to order</title>
+<meta name="description" content="Small-batch brownies and celebration cakes. Pick your tray, send it on WhatsApp, delivered on bake day.">
+
+<!-- ============================================================
+     SWAP LIST (everything a new client needs changed)
+     1. Brand name .......... search "Batch"
+     2. WhatsApp number ..... search WA_NUMBER  (format: 923001234567, no + no spaces)
+     3. Instagram handle .... search IG_HANDLE
+     4. Flavours + prices ... the .tray section
+     5. Photos .............. each tile has style="--photo:url(...)" — paste a URL, gradient is the fallback
+     6. Delivery areas ...... footer
+     7. Currency ............ search "Rs "
+     ============================================================ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --cocoa-deep:#211410;
+  --cocoa:#33201A;
+  --cocoa-line:#4A3128;
+  --paper:#F7F0E7;
+  --paper-dim:#C9B8A8;
+  --pistachio:#A9C289;
+  --raspberry:#C8506A;
+  --caramel:#DDA25C;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Karla",system-ui,sans-serif;
+  --gut:clamp(18px,4vw,28px);
+  --edge:clamp(20px,5vw,64px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--cocoa-deep);color:var(--paper);
+  font-family:var(--body);font-size:17px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:96px; /* room for the order bar */
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pistachio);outline-offset:3px;border-radius:4px}
+
+.wrap{max-width:1120px;margin:0 auto;padding-inline:var(--edge)}
+.eyebrow{
+  font-family:var(--body);font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--paper-dim);margin:0 0 14px
+}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;line-height:1.02;margin:0}
+h2{font-size:clamp(30px,5.5vw,52px)}
+p{margin:0 0 1em}
+
+/* ---------- header ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0 8px}
+.mark{font-family:var(--display);font-weight:800;font-size:23px;letter-spacing:-.03em}
+.mark span{color:var(--pistachio)}
+.top a.ig{font-size:14px;color:var(--paper-dim);text-decoration:none}
+.top a.ig:hover{color:var(--paper)}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(28px,6vw,64px) 0 clamp(30px,5vw,54px)}
+.hero h1{font-size:clamp(44px,11vw,104px)}
+.hero h1 em{font-style:normal;color:var(--caramel)}
+.hero .sub{max-width:34ch;color:var(--paper-dim);font-size:clamp(17px,2.2vw,20px);margin-top:20px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;align-items:center}
+.baked{font-size:14px;color:var(--paper-dim)}
+.baked b{color:var(--pistachio);font-weight:700}
+
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  background:var(--pistachio);color:var(--cocoa-deep);
+  font-family:var(--body);font-weight:700;font-size:16px;
+  padding:14px 22px;border:0;border-radius:999px;text-decoration:none;cursor:pointer;
+  transition:transform .15s ease,background .15s ease;
+}
+.btn:hover{transform:translateY(-2px);background:#BAD199}
+.btn.ghost{background:transparent;color:var(--paper);box-shadow:inset 0 0 0 1.5px var(--cocoa-line)}
+.btn.ghost:hover{background:var(--cocoa);transform:translateY(-2px)}
+
+/* ---------- the tray (signature) ---------- */
+.tray-frame{
+  background:var(--cocoa);border-radius:14px;padding:clamp(10px,1.6vw,16px);
+  box-shadow:0 24px 60px rgba(0,0,0,.45);
+}
+.tray{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:4px;background:var(--cocoa-line);border-radius:8px;overflow:hidden;
+}
+@media(min-width:620px){.tray{grid-template-columns:repeat(4,1fr)}}
+
+.tile{
+  --photo:none;
+  position:relative;appearance:none;border:0;margin:0;cursor:pointer;text-align:left;
+  aspect-ratio:1/1;padding:14px;color:var(--paper);font-family:var(--body);
+  background-color:#4B2E22;
+  background-image:var(--photo),
+    radial-gradient(120% 90% at 30% 0%,rgba(255,255,255,.16),transparent 55%),
+    linear-gradient(180deg,#6B4130 0%,#4A2C20 46%,#38201A 47%,#2B1712 100%);
+  background-size:cover;background-position:center;
+  transition:transform .22s cubic-bezier(.2,.8,.3,1),box-shadow .22s ease;
+}
+.tile::after{
+  content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(20,10,8,.86) 100%);
+}
+.tile > *{position:relative;z-index:1}
+.tile-name{display:block;font-family:var(--display);font-weight:600;font-size:17px;line-height:1.15}
+.tile-price{display:block;font-size:13px;color:var(--paper-dim);margin-top:3px}
+.tile-foot{position:absolute;left:14px;right:14px;bottom:12px;z-index:1}
+.tile-body{position:absolute;left:14px;top:14px;z-index:1}
+.tile .pick{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:26px;height:26px;border-radius:50%;
+  background:rgba(247,240,231,.14);font-size:15px;font-weight:700;line-height:1;
+  transition:background .18s ease,color .18s ease
+}
+.tile:hover{transform:translateY(-8px);box-shadow:0 18px 30px rgba(0,0,0,.5);z-index:2}
+.tile[aria-pressed="true"]{transform:translateY(-8px);box-shadow:0 0 0 3px var(--pistachio) inset,0 18px 30px rgba(0,0,0,.5);z-index:2}
+.tile[aria-pressed="true"] .pick{background:var(--pistachio);color:var(--cocoa-deep)}
+
+.tray-note{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  margin-top:14px;font-size:14px;color:var(--paper-dim)}
+
+/* ---------- sections ---------- */
+.section{padding:clamp(52px,9vw,104px) 0;border-top:1px solid var(--cocoa-line)}
+.section-head{max-width:52ch;margin-bottom:clamp(26px,4vw,44px)}
+.section-head p{color:var(--paper-dim);margin-top:14px;margin-bottom:0}
+
+.boxes{display:grid;gap:var(--gut);grid-template-columns:1fr}
+@media(min-width:760px){.boxes{grid-template-columns:repeat(3,1fr)}}
+.box{
+  background:var(--cocoa);border-radius:12px;padding:26px 24px 24px;
+  display:flex;flex-direction:column;gap:8px;
+  border:1px solid var(--cocoa-line)
+}
+.box.pick-me{border-color:var(--caramel)}
+.box h3{font-size:25px}
+.box .price{font-family:var(--display);font-size:32px;font-weight:800;color:var(--caramel)}
+.box .fine{font-size:14px;color:var(--paper-dim);margin:0}
+.box .tag{align-self:flex-start;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--cocoa-deep);background:var(--caramel);padding:4px 9px;border-radius:999px;font-weight:700}
+
+.steps{display:grid;gap:var(--gut);grid-template-columns:1fr;counter-reset:s}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{padding-top:18px;border-top:2px solid var(--pistachio)}
+.step h3{font-size:21px;margin-bottom:8px}
+.step p{color:var(--paper-dim);font-size:15px;margin:0}
+.step::before{
+  counter-increment:s;content:counter(s,decimal-leading-zero);
+  display:block;font-family:var(--display);font-weight:800;font-size:13px;
+  color:var(--pistachio);letter-spacing:.08em;margin-bottom:10px
+}
+
+.quotes{display:grid;gap:var(--gut);grid-template-columns:1fr}
+@media(min-width:760px){.quotes{grid-template-columns:repeat(3,1fr)}}
+.quote{background:var(--cocoa);border-radius:12px;padding:24px}
+.quote p{font-family:var(--display);font-weight:400;font-size:19px;line-height:1.35;margin:0 0 12px}
+.quote cite{font-style:normal;font-size:13px;color:var(--paper-dim)}
+
+.cakes{display:grid;gap:var(--gut);align-items:center;grid-template-columns:1fr}
+@media(min-width:860px){.cakes{grid-template-columns:1.05fr .95fr}}
+.cake-photo{
+  --photo:none;aspect-ratio:4/3;border-radius:12px;
+  background-color:#4B2E22;
+  background-image:var(--photo),
+    radial-gradient(90% 70% at 50% 12%,rgba(221,162,92,.5),transparent 60%),
+    linear-gradient(180deg,#5C3728,#2B1712);
+  background-size:cover;background-position:center;
+}
+.cakes ul{list-style:none;padding:0;margin:18px 0 0}
+.cakes li{padding:12px 0;border-bottom:1px solid var(--cocoa-line);display:flex;justify-content:space-between;gap:16px}
+.cakes li span:last-child{color:var(--caramel);font-weight:700;white-space:nowrap}
+
+/* ---------- order bar ---------- */
+.orderbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;
+  background:rgba(33,20,16,.94);backdrop-filter:blur(10px);
+  border-top:1px solid var(--cocoa-line);
+  padding:12px var(--edge);
+  transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.8,.3,1);
+}
+.orderbar.up{transform:translateY(0)}
+.orderbar-inner{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:14px;justify-content:space-between}
+.orderbar .count{font-size:14px;color:var(--paper-dim);min-width:0}
+.orderbar .count b{color:var(--paper);font-weight:700;display:block;font-size:15px}
+.orderbar .count em{font-style:normal;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+footer{padding:clamp(44px,7vw,80px) 0 60px;border-top:1px solid var(--cocoa-line)}
+.foot{display:grid;gap:28px;grid-template-columns:1fr}
+@media(min-width:760px){.foot{grid-template-columns:1.4fr 1fr 1fr}}
+.foot h4{font-family:var(--body);font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--paper-dim);margin:0 0 10px;font-weight:500}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--pistachio)}
+.foot ul{list-style:none;padding:0;margin:0}
+.foot li{margin-bottom:6px;font-size:15px}
+.colophon{margin-top:40px;font-size:13px;color:var(--paper-dim)}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div class="mark">Batch<span>.</span></div>
+    <!-- IG_HANDLE -->
+    <a class="ig" href="https://instagram.com/batch" target="_blank" rel="noopener">@batch on Instagram</a>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">Baked Thursday and Sunday</p>
+    <h1>Cut from a<br>real <em>tray</em>.</h1>
+    <p class="sub">Small-batch brownies and celebration cakes. Nothing sits in a display case for three days, because nothing is baked until you order it.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#tray">Build your box</a>
+      <span class="baked">Next bake day <b>Thursday</b> · order by Wednesday 6pm</span>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <section class="section" id="tray" style="border-top:0;padding-top:0">
+    <div class="section-head">
+      <p class="eyebrow">The tray</p>
+      <h2>Pick your squares.</h2>
+      <p>Tap the ones you want. We will put them in one box and send the total back on WhatsApp before anything gets baked.</p>
+    </div>
+
+    <div class="tray-frame">
+      <div class="tray">
+        <!-- To use a real photo: style="--photo:url('photos/fudge.jpg')" -->
+        <button class="tile" aria-pressed="false" data-name="Classic fudge" data-price="220">
+          <span class="tile-body"><span class="pick" aria-hidden="true">+</span></span>
+          <span class="tile-foot">
+            <span class="tile-name">Classic fudge</span>
+            <span class="tile-price">Rs 220 a square</span>
+          </span>
+        </button>
+        <button class="tile" aria-pressed="false" data-name="Salted caramel" data-price="260">
+          <span class="tile-body"><span class="pick" aria-hidden="true">+</span></span>
+          <span class="tile-foot">
+            <span class="tile-name">Salted caramel</span>
+            <span class="tile-price">Rs 260 a square</span>
+          </span>
+        </button>
+        <button class="tile" aria-pressed="false" data-name="Pistachio" data-price="300">
+          <span class="tile-body"><span class="pick" aria-hidden="true">+</span></span>
+          <span class="tile-foot">
+            <span class="tile-name">Pistachio</span>
+            <span class="tile-price">Rs 300 a square</span>
+          </span>
+        </button>
+        <button class="tile" aria-pressed="false" data-name="Nutella stuffed" data-price="300">
+          <span class="tile-body"><span class="pick" aria-hidden="true">+</span></span>
+          <span class="tile-foot">
+            <span class="tile-name">Nutella stuffed</span>
+            <span class="tile-price">Rs 300 a square</span>
+          </span>
+        </button>
+        <button class="tile" aria-pressed="false" data-name="Triple chocolate" data-price="280">
+          <span class="tile-body"><span class="pick" aria-hidden="true">+</span></span>
+          <span class="tile-foot">
+            <span class="tile-name">Triple chocolate</span>
+            <span class="tile-price">Rs 280 a square</span>
+          </span>
+        </button>
+        <button class="tile" aria-pressed="false" data-name="Walnut" data-price="260">
+          <span class="tile-body"><span class="pick" aria-hidden="true">+</span></span>
+          <span class="tile-foot">
+            <span class="tile-name">Walnut</span>
+            <span class="tile-price">Rs 260 a square</span>
+          </span>
+        </button>
+        <button class="tile" aria-pressed="false" data-name="Biscoff" data-price="300">
+          <span class="tile-body"><span class="pick" aria-hidden="true">+</span></span>
+          <span class="tile-foot">
+            <span class="tile-name">Biscoff</span>
+            <span class="tile-price">Rs 300 a square</span>
+          </span>
+        </button>
+        <button class="tile" aria-pressed="false" data-name="Raspberry" data-price="280">
+          <span class="tile-body"><span class="pick" aria-hidden="true">+</span></span>
+          <span class="tile-foot">
+            <span class="tile-name">Raspberry</span>
+            <span class="tile-price">Rs 280 a square</span>
+          </span>
+        </button>
+      </div>
+    </div>
+    <div class="tray-note">
+      <span>Minimum 6 squares a box. Mix as many flavours as you like.</span>
+      <span>Eggless on request, same price.</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <p class="eyebrow">Boxes</p>
+      <h2>Or take the whole tray.</h2>
+    </div>
+    <div class="boxes">
+      <div class="box">
+        <h3>Six</h3>
+        <div class="price">Rs 1,450</div>
+        <p class="fine">Six squares, up to three flavours. The one people send as a thank-you.</p>
+      </div>
+      <div class="box pick-me">
+        <span class="tag">Most ordered</span>
+        <h3>Twelve</h3>
+        <div class="price">Rs 2,700</div>
+        <p class="fine">Twelve squares, any flavours. Feeds a small office or one determined household.</p>
+      </div>
+      <div class="box">
+        <h3>Full tray</h3>
+        <div class="price">Rs 4,900</div>
+        <p class="fine">Twenty-four squares, uncut if you want to cut them yourself. Two days notice.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="cakes">
+      <div>
+        <p class="eyebrow">Cakes</p>
+        <h2>Made for the date, not the shelf.</h2>
+        <p style="color:var(--paper-dim);margin-top:14px">Celebration cakes are baked the morning of your event. Send the date, the number of people, and a photo of anything you have seen and liked. Forty-eight hours notice.</p>
+        <ul>
+          <li><span>1 kg, single flavour</span><span>Rs 4,200</span></li>
+          <li><span>1 kg, custom design</span><span>from Rs 5,500</span></li>
+          <li><span>2 kg, custom design</span><span>from Rs 9,000</span></li>
+          <li><span>Dessert table, 30+ pieces</span><span>on request</span></li>
+        </ul>
+        <div class="hero-actions" style="margin-top:24px">
+          <a class="btn ghost" href="#" data-wa-cake>Ask about a cake</a>
+        </div>
+      </div>
+      <!-- style="--photo:url('photos/cake.jpg')" -->
+      <div class="cake-photo" role="img" aria-label="A two-tier custom celebration cake"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <p class="eyebrow">Ordering</p>
+      <h2>Three steps, one message.</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <h3>Build the box here</h3>
+        <p>Tap your squares. The site writes the message for you so nothing gets lost in a thread of voice notes.</p>
+      </div>
+      <div class="step">
+        <h3>We confirm on WhatsApp</h3>
+        <p>You get the total and the bake day back, usually within a few minutes. Half up front, half on delivery.</p>
+      </div>
+      <div class="step">
+        <h3>Delivered the same evening</h3>
+        <p>Baked Thursday and Sunday, out for delivery between 5 and 9pm. Cooled, cut, and boxed the same day.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <p class="eyebrow">From the comments</p>
+      <h2>What people actually said.</h2>
+    </div>
+    <div class="quotes">
+      <div class="quote">
+        <p>“Ordered Thursday night for a Friday office thing and it still turned up warm. The salted caramel one is dangerous.”</p>
+        <cite>Hira, repeat order</cite>
+      </div>
+      <div class="quote">
+        <p>“I sent a picture of a cake I saw online and she got closer to it than the bakery I paid double for last year.”</p>
+        <cite>Ahmed, birthday cake</cite>
+      </div>
+      <div class="quote">
+        <p>“Third tray this month. My mother has stopped pretending she is not the one finishing them.”</p>
+        <cite>Sana, full tray</cite>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="mark" style="margin-bottom:12px">Batch<span>.</span></div>
+        <p style="color:var(--paper-dim);max-width:34ch;margin:0">Home kitchen, small batches, no preservatives and no day-old stock. Baked Thursday and Sunday.</p>
+      </div>
+      <div>
+        <h4>Order</h4>
+        <ul>
+          <li><a href="#" data-wa-plain>WhatsApp</a></li>
+          <!-- IG_HANDLE -->
+          <li><a href="https://instagram.com/batch" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="#tray">Build a box</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Delivery</h4>
+        <ul>
+          <li>DHA and Cantt</li>
+          <li>Gulberg and Model Town</li>
+          <li>Elsewhere in the city, Rs 300</li>
+        </ul>
+      </div>
+    </div>
+    <p class="colophon">Batch, baked in this city. Prices include delivery inside the areas listed.</p>
+  </div>
+</footer>
+
+<div class="orderbar" id="orderbar">
+  <div class="orderbar-inner">
+    <div class="count">
+      <b><span id="n">0</span> squares · Rs <span id="total">0</span></b>
+      <em id="picked"></em>
+    </div>
+    <a class="btn" id="send" href="#">Send on WhatsApp</a>
+  </div>
+</div>
+
+<script>
+// WA_NUMBER — country code + number, no plus sign, no spaces.
+var WA_NUMBER = "923001234567";
+
+var picked = [];
+var bar = document.getElementById('orderbar');
+
+function money(n){ return n.toLocaleString('en-US'); }
+
+function render(){
+  var total = picked.reduce(function(s,i){ return s + i.price; }, 0);
+  document.getElementById('n').textContent = picked.length;
+  document.getElementById('total').textContent = money(total);
+  document.getElementById('picked').textContent = picked.map(function(i){ return i.name; }).join(', ');
+  bar.classList.toggle('up', picked.length > 0);
+
+  var lines = picked.map(function(i){ return "• " + i.name + " — Rs " + money(i.price); });
+  var msg = "Hi! I'd like to order:\n" + lines.join("\n") +
+            "\n\nTotal: Rs " + money(total) +
+            "\n\nName:\nDelivery address:\nDate needed:";
+  document.getElementById('send').href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
+}
+
+Array.prototype.forEach.call(document.querySelectorAll('.tile'), function(tile){
+  tile.addEventListener('click', function(){
+    var name = tile.dataset.name, price = parseInt(tile.dataset.price, 10);
+    var at = picked.findIndex(function(i){ return i.name === name; });
+    if (at > -1) { picked.splice(at, 1); tile.setAttribute('aria-pressed','false'); tile.querySelector('.pick').textContent = '+'; }
+    else { picked.push({name:name, price:price}); tile.setAttribute('aria-pressed','true'); tile.querySelector('.pick').textContent = '✓'; }
+    render();
+  });
+});
+
+// Plain WhatsApp links (footer + cake enquiry)
+document.querySelectorAll('[data-wa-plain]').forEach(function(a){
+  a.href = "https://wa.me/" + WA_NUMBER;
+});
+document.querySelectorAll('[data-wa-cake]').forEach(function(a){
+  a.href = "https://wa.me/" + WA_NUMBER + "?text=" +
+    encodeURIComponent("Hi! I'd like to ask about a cake.\n\nDate:\nNumber of people:\nAny design you have in mind:");
+});
+
+render();
+</script>
+</body>
+</html>
